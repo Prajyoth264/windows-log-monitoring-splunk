@@ -1,0 +1,68 @@
+# Splunk SPL Queries for Windows Log Monitoring Project
+
+## Failed Login Attempts
+
+```spl
+EventCode=4625
+```
+
+## Successful Login Attempts
+
+```spl
+EventCode=4624
+```
+
+## Failed Login Count by User
+
+```spl
+EventCode=4625
+| stats count by Account_Name
+```
+
+## Login Activity Timeline
+
+```spl
+(EventCode=4624 OR EventCode=4625)
+| timechart count by EventCode
+```
+
+## Failed Login Count by Host
+
+```spl
+EventCode=4625
+| stats count by host
+```
+
+## Administrative Privilege Logins
+
+```spl
+EventCode=4672
+```
+
+## Windows Security Logs
+
+```spl
+sourcetype="WinEventLog:Security"
+```
+
+## Top Failed Login Users
+
+```spl
+EventCode=4625
+| top Account_Name
+```
+
+## Event Count Over Time
+
+```spl
+EventCode=4625
+| timechart count
+```
+
+## Failed Login Detection Alert Query
+
+```spl
+EventCode=4625
+| stats count by Account_Name
+| where count > 3
+```
